@@ -16,7 +16,7 @@ Numbered tasks for tracking work. Each task has a permanent number; add new task
 ### Released
 
 - **v1.0.0** (tag only) — `1fb58bf`, the source of the PDF built 2017-06-16 (committed an hour after the build).
-- **v1.2.0** (2027-01-01, latest): Chapter 14 recommends a local Redis server (RedisToGo shut down), readers set a user agent for Wikipedia, and small corrections (Task 2). 191 pages. Same file on greenteapress.com. The HTML version on greenteapress.com still has the old text.
+- **v1.2.0** (2027-01-01, latest): Chapter 14 recommends a local Redis server (RedisToGo shut down), readers set a user agent for Wikipedia, and small corrections (Task 2). 191 pages. Same file on greenteapress.com. The same changes are in the HTML version on greenteapress.com (edited by hand, 2027-01-01). One Chapter 1 sentence still said JDK 7; fixed in the source, for the next release.
 - **v1.1.0** (2026-10-10) — `88c1d12`: the 85 printed `thinkdast.com/KEY` links (that domain lapsed and belongs to someone else) are now `greenteapress.com/dast/KEY` with the same keys, so readers of older copies can swap the domain; includes the 2017 1.0.1 edits that were never built; adds `latexonly.tex`/`localdef.sty`. 191 pages (1.0.0: 187; chapter 6 grew a few lines and pushed chapter 7 to the next odd page). Same file on greenteapress.com.
 - Redirects: `greenteapress.com/dast/KEY` (76 keys, all tested) plus an older copy at `greenteapress.com/thinkdast/KEY`. Dead targets fixed 2026-10-10: `explorer` → Wayback copy; `myarraylist` → `solutions/src/com/allendowney/thinkdast/MyArrayList.java`; `redissign` → redistogo.com.
 
