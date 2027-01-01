@@ -4,7 +4,7 @@ Numbered tasks for tracking work. Each task has a permanent number; add new task
 
 ### Current focus (2027-01-01)
 
-- **Task 1:** Releases — the book text has unreleased changes (Task 2); next is 1.2.0.
+- **Task 1:** Releases — 1.2.0 released 2027-01-01.
 - **Task 2:** Code and text fixes from the GitHub issues.
 
 ---
@@ -16,7 +16,8 @@ Numbered tasks for tracking work. Each task has a permanent number; add new task
 ### Released
 
 - **v1.0.0** (tag only) — `1fb58bf`, the source of the PDF built 2017-06-16 (committed an hour after the build).
-- **v1.1.0** (2026-10-10, latest) — `88c1d12`: the 85 printed `thinkdast.com/KEY` links (that domain lapsed and belongs to someone else) are now `greenteapress.com/dast/KEY` with the same keys, so readers of older copies can swap the domain; includes the 2017 1.0.1 edits that were never built; adds `latexonly.tex`/`localdef.sty`. 191 pages (1.0.0: 187; chapter 6 grew a few lines and pushed chapter 7 to the next odd page). Same file on greenteapress.com.
+- **v1.2.0** (2027-01-01, latest): Chapter 14 recommends a local Redis server (RedisToGo shut down), readers set a user agent for Wikipedia, and small corrections (Task 2). 191 pages. Same file on greenteapress.com. The HTML version on greenteapress.com still has the old text.
+- **v1.1.0** (2026-10-10) — `88c1d12`: the 85 printed `thinkdast.com/KEY` links (that domain lapsed and belongs to someone else) are now `greenteapress.com/dast/KEY` with the same keys, so readers of older copies can swap the domain; includes the 2017 1.0.1 edits that were never built; adds `latexonly.tex`/`localdef.sty`. 191 pages (1.0.0: 187; chapter 6 grew a few lines and pushed chapter 7 to the next odd page). Same file on greenteapress.com.
 - Redirects: `greenteapress.com/dast/KEY` (76 keys, all tested) plus an older copy at `greenteapress.com/thinkdast/KEY`. Dead targets fixed 2026-10-10: `explorer` → Wayback copy; `myarraylist` → `solutions/src/com/allendowney/thinkdast/MyArrayList.java`; `redissign` → redistogo.com.
 
 ### How to release a new version
@@ -50,6 +51,6 @@ The pattern (GreenTeaPress `PROJECT_BOARD.md`, Task 7): the GitHub release asset
 - [x] `JedisMaker` connects to a local server by default, and `redis_url.txt` can omit the password. `.gitignore` now covers `redis_url.txt`, as the book says it does
 - [x] Chapter 14 recommends a local Redis server, with Redis Cloud as the alternative (Allen, 2027-01-01). Short links `redis` and `rediscloud` are new; `redistogo` and `redissign` go to the Redis install page
 - [x] All tests in `solutions` pass with JDK 21 and a local Redis server
-- [ ] Release 1.2.0 with the text changes, then close #38
+- [x] Released 1.2.0 with the text changes, and closed #38
 - [ ] Not tried: connecting to Redis Cloud with Jedis 2.8.0
 - [ ] Still open: #17 (wording of `get`), #18 (red-black trees), #40 (Maven), #11 and #13 (production notes from 2017), #28 and #29 (PRs to decline), #44 (empty)
