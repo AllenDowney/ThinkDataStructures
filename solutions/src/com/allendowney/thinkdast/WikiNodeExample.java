@@ -21,7 +21,7 @@ public class WikiNodeExample {
 		String url = "https://en.wikipedia.org/wiki/Java_(programming_language)";
 		
 		// download and parse the document
-		Connection conn = Jsoup.connect(url);
+		Connection conn = Jsoup.connect(url).userAgent(WikiFetcher.USER_AGENT);
 		Document doc = conn.get();
 		
 		// select the content text and pull out the paragraphs.
@@ -29,7 +29,12 @@ public class WikiNodeExample {
 				
 		// TODO: avoid selecting paragraphs from sidebars and boxouts
 		Elements paras = content.select("p");
-		Element firstPara = paras.get(0);
+		// skip empty paragraphs at the beginning of the page
+		int i = 0;
+		while (!paras.get(i).hasText()) {
+			i++;
+		}
+		Element firstPara = paras.get(i);
 		
 		recursiveDFS(firstPara);
 		System.out.println();

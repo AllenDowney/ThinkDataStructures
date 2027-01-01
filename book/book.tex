@@ -400,9 +400,7 @@ a directory called {\tt ThinkDataStructures} with a subdirectory
 called {\tt code}.
 
 The examples in this book were developed and tested using Java SE
-Development Kit 7.  If you are using an older version, some examples
-will not work.  If you are using a more recent version, they should
-all work.
+Development Kit 21.  They should work with version 8 or later.
 
 \index{Java SDK}
 
@@ -3048,7 +3046,7 @@ DOM tree. Here's an example:
     String url = "http://en.wikipedia.org/wiki/Java_(programming_language)";
 
     // download and parse the document
-    Connection conn = Jsoup.connect(url);
+    Connection conn = Jsoup.connect(url).userAgent(USER_AGENT);
     Document doc = conn.get();
 
     // select the content text and pull out the paragraphs.
@@ -3059,6 +3057,15 @@ DOM tree. Here's an example:
 \java{Jsoup.connect} takes a URL as a \java{String} and makes a connection to
 the web server; the \java{get} method downloads the HTML, parses it,
 and returns a \java{Document} object, which represents the DOM.
+
+The \java{userAgent} method tells the server what program is making the
+request.  Wikipedia refuses requests from programs that don't identify
+themselves, and it asks for a way to contact the person running the program.
+Before you run the examples that download pages, open
+\java{WikiFetcher.java}, find the definition of \java{USER_AGENT}, and
+replace the part in parentheses with your email address or web page.
+
+\index{user agent}
 
 \index{jsoup}
 \index{Document}
@@ -3643,7 +3650,7 @@ public class WikiFetcher {
     public Elements fetchWikipedia(String url) throws IOException {
         sleepIfNeeded();
 
-        Connection conn = Jsoup.connect(url);
+        Connection conn = Jsoup.connect(url).userAgent(USER_AGENT);
         Document doc = conn.get();
         Element content = doc.getElementById("mw-content-text");
         Elements paragraphs = content.select("p");
@@ -4264,7 +4271,7 @@ occur
 
 The order of the search terms might be different when you run it.
 
-Also, run \java{ant TestIndex} to confirm that this part of the exercise is
+Also, run \java{ant IndexTest} to confirm that this part of the exercise is
 complete.
 
 
@@ -6569,10 +6576,9 @@ exercise, I recommend:
 \begin{enumerate}
 
 \item
-  Rather than install and run the server yourself, consider using a
-  service like RedisToGo (\url{https://greenteapress.com/dast/redistogo}), which runs
-  Redis in the cloud. They offer a free plan with enough resources for
-  the exercise.
+  Run the server on your own computer.  You can find instructions for
+  installing Redis at \url{https://greenteapress.com/dast/redis}.  On
+  Windows, the instructions use Docker.
 
 \item
   For the client I recommend Jedis, which is a Java library that
@@ -6580,39 +6586,21 @@ exercise, I recommend:
 
 \end{enumerate}
 
-\index{RedisToGo}
+\index{Redis server}
 \index{Jedis}
 
-Here are more detailed instructions to help you get started:
+When the server is running, it listens for connections on port 6379.
+Unless you configure it otherwise, you don't need a password to connect
+from the same computer.
 
-\begin{itemize}
+If you can't run Redis on your computer, you can use a service that runs
+it in the cloud.  At the time of this writing, Redis Cloud has a free plan
+with enough space for the exercise; you can sign up at
+\url{https://greenteapress.com/dast/rediscloud}.  When you create a
+database, make a note of the host name, the port number, and the
+password.  You will need them for the next step.
 
-\item Create an account on RedisToGo, at
-  \url{https://greenteapress.com/dast/redissign},
-  and select the plan you want (probably the free plan to get started).
-
-\item
-  Create an ``instance'', which is a virtual machine running the Redis
-  server. If you click on the ``Instances'' tab, you should see your new
-  instance, identified by a host name and a port number. For example, I
-  have an instance named ``dory-10534''.
-
-\item
-  Click on the instance name to get the configuration page. Make a note
-  of the URL near the top of the page, which looks like this:
-
-  \begin{verbatim}
-  redis://redistogo:1234567feedfacebeefa1e1234567@dory.redistogo.com:10534
-  \end{verbatim}
-
-\end{itemize}
-
-\index{Redis instance}
-
-This URL contains the server's host name, \java{dory.redistogo.com},
-the port number, \java{10534}, and the password you will need to
-connect to the server, which is the long string of letters and numbers
-in the middle. You will need this information for the next step.
+\index{Redis Cloud}
 
 
 \section{Making a Redis-backed index}
@@ -6668,9 +6656,9 @@ are not confident in your solutions, you can copy my solutions
 from the {\tt solutions} folder.
 
 The first step is to use Jedis to connect to your Redis server.
-\java{RedisMaker.java} shows how to do this. It reads information
-about your Redis server from a file, connects to it and logs in using
-your password, then returns a \java{Jedis} object you can use to
+\java{JedisMaker.java} shows how to do this. It reads information
+about your Redis server from a file, if there is one, connects to the
+server, and returns a \java{Jedis} object you can use to
 perform Redis operations.
 
 \index{helper class}
@@ -6678,26 +6666,23 @@ perform Redis operations.
 If you open \java{JedisMaker.java}, you should see the
 \java{JedisMaker} class, which is a helper class that provides one
 static method, \java{make}, which creates a \java{Jedis} object. Once
-this object is authenticated, you can use it to communicate with your
+you have this object, you can use it to communicate with your
 Redis database.
 
-\java{JedisMaker} reads information about your Redis server from a
-file named \java{redis_url.txt}, which you should put in the
-directory \java{src/resources}:
+If Redis is running on your computer, you don't have to do anything else:
+by default, \java{JedisMaker} connects to a server on the same computer.
 
-\begin{itemize}
+If you are using a server somewhere else, use a text editor to create a
+file named
+\java{ThinkDataStructures/code/src/resources/redis_url.txt} that contains
+the URL of the server, which should look like this:
 
-\item
-  Use a text editor to create end edit
-  \java{ThinkDataStructures/code/src/resources/redis_url.txt}.
+\begin{verbatim}
+redis://default:PASSWORD@HOST:PORT
+\end{verbatim}
 
-\item
-  Paste in the URL of your server. If you are using RedisToGo, the URL
-  will look like this:
-
-\java{redis://redistogo:1234567feedfacebeefa1e1234567@dory.redistogo.com:10534}
-
-\end{itemize}
+Replace \java{PASSWORD}, \java{HOST}, and \java{PORT} with the password,
+host name, and port number of your server.
 
 Because this file contains the password for your Redis server, you
 should not put this file in a public repository. To help you avoid
@@ -6736,8 +6721,8 @@ source files and \java{ant JedisMaker} to run the example code in
         jedis.hincrBy("myhash", "word2", 1);
         System.out.println("frequency of word1: " + 
                            jedis.hget("myhash", "word1"));
-        System.out.println("frequency of word1: " + 
-                            jedis.hget("myhash", "word2"));
+        System.out.println("frequency of word2: " + 
+                           jedis.hget("myhash", "word2"));
         
         jedis.close();
     }
@@ -7489,10 +7474,9 @@ exercises:
 \item  \java{WikiNodeIterable.java}
 \end{itemize}
 
-Before you run \java{JedisMaker}, you have to provide a file with
-information about your Redis server. If you did this in the previous
-exercise, you should be all set. Otherwise you can find instructions in
-Section~\ref{hello-jedis}.
+Before you run \java{JedisMaker}, make sure your Redis server is running.
+If you did the previous exercise, you should be all set. Otherwise you can
+find instructions in Section~\ref{redis-clients-and-servers}.
 
 \index{JedisMaker}
 \index{Ant}
@@ -7974,9 +7958,8 @@ don't have to worry about \java{testSort} yet.
 
 You can run \java{WikiSearchTest} without using Jedis because it
 doesn't depend on the index in your Redis database. But if you want to
-run a query against your index, you have to provide a file with
-information about your Redis server.  See Section~\ref{hello-jedis}
-for details.
+run a query against your index, your Redis server has to be running.  See
+Section~\ref{redis-clients-and-servers} for details.
 
 \index{JedisMaker}
 
@@ -8431,12 +8414,12 @@ In \java{ListSorter.java}, I've provided an outline of two methods,
 
 \begin{verbatim}
     public void mergeSortInPlace(List<T> list, Comparator<T> comparator) {
-        List<T> sorted = mergeSortHelper(list, comparator);
+        List<T> sorted = mergeSort(list, comparator);
         list.clear();
         list.addAll(sorted);
     }
 
-    private List<T> mergeSort(List<T> list, Comparator<T> comparator) {
+    public List<T> mergeSort(List<T> list, Comparator<T> comparator) {
        // TODO: fill this in!
        return null;
     }

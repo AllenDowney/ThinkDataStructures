@@ -2,9 +2,10 @@
 
 Numbered tasks for tracking work. Each task has a permanent number; add new tasks at the end. Update status as work progresses.
 
-### Current focus (2026-10-10)
+### Current focus (2027-01-01)
 
-- **Task 1:** Releases — see below.
+- **Task 1:** Releases — the book text has unreleased changes (Task 2); next is 1.2.0.
+- **Task 2:** Code and text fixes from the GitHub issues.
 
 ---
 
@@ -34,3 +35,21 @@ The pattern (GreenTeaPress `PROJECT_BOARD.md`, Task 7): the GitHub release asset
 
 ---
 
+## Task 2: Code and text fixes from the GitHub issues
+
+**Status:** In progress (started 2027-01-01)
+
+**Context:** Readers' issues and PRs since 2017; priorities are in GreenTeaPress `plans/github_triage.md`.
+
+- [x] `code/build.xml`: package names (PR #31); Java 8 instead of 7, which JDK 20 and later reject; every target now builds first; removed four targets for classes that don't exist
+- [x] Wikipedia returns 403 to programs that don't identify themselves, so the programs that download pages had stopped working. `WikiFetcher.USER_AGENT` is a placeholder where readers put their own contact information (Allen, 2027-01-01)
+- [x] `MyArrayList.java` in `code` left out the wrong `add` method; it now matches Exercise 2 (`set`, `indexOf`, `add(index, element)`, `remove`)
+- [x] `ListSorter.java` in `code` had the solutions to Exercise 14 and the sections after it
+- [x] `code/src/resources`: the saved Wikipedia pages the tests read
+- [x] `values()` in the map classes keeps duplicates (PR #8, extended to `MyTreeMap` and `solutions`)
+- [x] `JedisMaker` connects to a local server by default, and `redis_url.txt` can omit the password. `.gitignore` now covers `redis_url.txt`, as the book says it does
+- [x] Chapter 14 recommends a local Redis server, with Redis Cloud as the alternative (Allen, 2027-01-01). Short links `redis` and `rediscloud` are new; `redistogo` and `redissign` go to the Redis install page
+- [x] All tests in `solutions` pass with JDK 21 and a local Redis server
+- [ ] Release 1.2.0 with the text changes, then close #38
+- [ ] Not tried: connecting to Redis Cloud with Jedis 2.8.0
+- [ ] Still open: #17 (wording of `get`), #18 (red-black trees), #40 (Maven), #11 and #13 (production notes from 2017), #28 and #29 (PRs to decline), #44 (empty)

@@ -3,6 +3,8 @@
  */
 package com.allendowney.thinkdast;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Collection;
 import java.util.Deque;
 import java.util.HashSet;
@@ -219,17 +221,17 @@ public class MyTreeMap<K, V> implements Map<K, V> {
 
 	@Override
 	public Collection<V> values() {
-		Set<V> set = new HashSet<V>();
+		List<V> list = new ArrayList<V>();
 		Deque<Node> stack = new LinkedList<Node>();
 		stack.push(root);
 		while (!stack.isEmpty()) {
 			Node node = stack.pop();
 			if (node == null) continue;
-			set.add(node.value);
+			list.add(node.value);
 			stack.push(node.left);
 			stack.push(node.right);
 		}
-		return set;
+		return list;
 	}
 
 	/**

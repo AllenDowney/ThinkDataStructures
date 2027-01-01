@@ -142,11 +142,11 @@ public class MyLinearMap<K, V> implements Map<K, V> {
 
 	@Override
 	public Collection<V> values() {
-		Set<V> set = new HashSet<V>();
+		List<V> list = new ArrayList<V>();
 		for (Entry entry: entries) {
-			set.add(entry.getValue());
+			list.add(entry.getValue());
 		}
-		return set;
+		return list;
 	}
 
 	/**

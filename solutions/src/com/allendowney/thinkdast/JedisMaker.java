@@ -16,7 +16,10 @@ import redis.clients.jedis.Jedis;
 public class JedisMaker {
 
 	/**
-	 * Make a Jedis object and authenticate it.
+	 * Make a Jedis object and authenticate it, if there is a password.
+	 *
+	 * Reads the URL of the server from src/resources/redis_url.txt.
+	 * If there is no such file, connects to a server on this computer.
 	 *
 	 * @return
 	 * @throws IOException
@@ -27,6 +30,9 @@ public class JedisMaker {
 		String slash = File.separator;
 		String filename = "resources" + slash + "redis_url.txt";
 		URL fileURL = JedisMaker.class.getClassLoader().getResource(filename);
+		if (fileURL == null) {
+			return connect("localhost", 6379, null);
+		}
 		String filepath = URLDecoder.decode(fileURL.getFile(), "UTF-8");
 		
 		// open the file
@@ -61,18 +67,38 @@ public class JedisMaker {
 		String host = uri.getHost();
 		int port = uri.getPort();
 
-		String[] array = uri.getAuthority().split("[:@]");
-		String auth = array[1];
-		
-		// connect to the server
+		if (port == -1) {
+			port = 6379;
+		}
+
+		// the password is between the first colon and the @
+		String info = uri.getUserInfo();
+		String auth = null;
+		if (info != null) {
+			auth = info.substring(info.indexOf(':') + 1);
+		}
+		return connect(host, port, auth);
+	}
+
+	/**
+	 * Connect to a server and check that it responds.
+	 *
+	 * @param host
+	 * @param port
+	 * @param auth password, or null if the server doesn't need one
+	 * @return Jedis object, or null if we can't connect
+	 */
+	private static Jedis connect(String host, int port, String auth) {
 		Jedis jedis = new Jedis(host, port);
 
 		try {
-			jedis.auth(auth);
+			if (auth != null) {
+				jedis.auth(auth);
+			}
+			jedis.ping();
 		} catch (Exception e) {
 			System.out.println("Trying to connect to " + host);
 			System.out.println("on port " + port);
-			System.out.println("with authcode " + auth);
 			System.out.println("Got exception " + e);
 			printInstructions();
 			return null;
@@ -86,13 +112,11 @@ public class JedisMaker {
 	 */
 	private static void printInstructions() {
 		System.out.println("");
-		System.out.println("To connect to RedisToGo, you have to provide a file called");
-		System.out.println("redis_url.txt that contains the URL of your Redis server.");
-		System.out.println("If you select an instance on the RedisToGo web page,");
-		System.out.println("you should see a URL that contains the information you need:");
-		System.out.println("redis://redistogo:AUTH@HOST:PORT");
-		System.out.println("Create a file called redis_url.txt in the src/resources");
-		System.out.println("directory, and paste in the URL.");
+		System.out.println("If Redis is running on this computer, you should be able to");
+		System.out.println("connect to it without a password. To use another server,");
+		System.out.println("create a file called redis_url.txt in the src/resources");
+		System.out.println("directory that contains the URL of the server, like this:");
+		System.out.println("redis://default:PASSWORD@HOST:PORT");
 	}
 
 

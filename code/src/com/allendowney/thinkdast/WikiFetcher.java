@@ -13,6 +13,11 @@ import org.jsoup.select.Elements;
 
 
 public class WikiFetcher {
+	// Wikipedia refuses requests that don't identify the program making them.
+	// TODO: Replace the part in parentheses with your email address or web page,
+	// so Wikipedia can contact you if your program causes a problem.
+	static final String USER_AGENT = "ExampleCrawler/1.0 (your contact information)";
+
 	private long lastRequestTime = -1;
 	private long minInterval = 1000;
 
@@ -27,7 +32,7 @@ public class WikiFetcher {
 		sleepIfNeeded();
 
 		// download and parse the document
-		Connection conn = Jsoup.connect(url);
+		Connection conn = Jsoup.connect(url).userAgent(USER_AGENT);
 		Document doc = conn.get();
 
 		// select the content text and pull out the paragraphs.

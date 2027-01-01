@@ -7,8 +7,8 @@
     <property environment="env"/>
     <property name="junit.output.dir" value="junit"/>
     <property name="debuglevel" value="source,lines,vars"/>
-    <property name="target" value="1.7"/>
-    <property name="source" value="1.7"/>
+    <property name="target" value="1.8"/>
+    <property name="source" value="1.8"/>
     <path id="ThinkDaSt.classpath">
         <pathelement location="bin"/>
         <pathelement location="lib/jedis-2.8.0.jar"/>
@@ -41,6 +41,7 @@
         <echo message="${ant.project.name}: ${ant.file}"/>
         <javac debug="true" debuglevel="${debuglevel}" destdir="bin" includeantruntime="false" source="${source}" target="${target}">
             <src path="src"/>
+            <compilerarg value="-Xlint:-options"/>
             <classpath refid="ThinkDaSt.classpath"/>
         </javac>
     </target>
@@ -58,7 +59,7 @@
         <property name="build.compiler" value="org.eclipse.jdt.core.JDTCompilerAdapter"/>
         <antcall target="build"/>
     </target>
-    <target name="WikiSearchTest">
+    <target depends="build" name="WikiSearchTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -66,7 +67,7 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="WikiPhilosophyTest">
+    <target depends="build" name="WikiPhilosophyTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -74,35 +75,22 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="Card">
+    <target depends="build" name="Card">
         <java classname="com.allendowney.thinkdast.Card" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="Crawler">
-        <java classname="com.allendowney.thinkdast.Crawler" failonerror="true" fork="yes">
-            <classpath refid="ThinkDaSt.classpath"/>
-        </java>
-    </target>
-    <target name="CrawlerTest">
-        <mkdir dir="${junit.output.dir}"/>
-        <junit fork="yes" printsummary="withOutAndErr">
-            <formatter type="xml"/>
-            <test name="com.allendowney.thinkdast.CrawlerTest" todir="${junit.output.dir}"/>
-            <classpath refid="ThinkDaSt.classpath"/>
-        </junit>
-    </target>
-    <target name="HelloJsoup">
+    <target depends="build" name="HelloJsoup">
         <java classname="com.allendowney.thinkdast.HelloJsoup" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="Index">
+    <target depends="build" name="Index">
         <java classname="com.allendowney.thinkdast.Index" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="IndexTest">
+    <target depends="build" name="IndexTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -110,12 +98,12 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="JedisIndex">
+    <target depends="build" name="JedisIndex">
         <java classname="com.allendowney.thinkdast.JedisIndex" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="JedisIndexTest">
+    <target depends="build" name="JedisIndexTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -123,17 +111,17 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="JedisMaker">
+    <target depends="build" name="JedisMaker">
         <java classname="com.allendowney.thinkdast.JedisMaker" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="JedisTermCounter">
+    <target depends="build" name="JedisTermCounter">
         <java classname="com.allendowney.thinkdast.JedisTermCounter" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="JedisTermCounterTest">
+    <target depends="build" name="JedisTermCounterTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -141,17 +129,17 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="LinkedListExample">
+    <target depends="build" name="LinkedListExample">
         <java classname="com.allendowney.thinkdast.LinkedListExample" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="ListClientExample">
+    <target depends="build" name="ListClientExample">
         <java classname="com.allendowney.thinkdast.ListClientExample" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="ListClientExampleTest">
+    <target depends="build" name="ListClientExampleTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -159,17 +147,17 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="ListLinks">
+    <target depends="build" name="ListLinks">
         <java classname="com.allendowney.thinkdast.ListLinks" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="ListSorter">
+    <target depends="build" name="ListSorter">
         <java classname="com.allendowney.thinkdast.ListSorter" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="ListSorterTest">
+    <target depends="build" name="ListSorterTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -177,17 +165,12 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="MyArrayList">
+    <target depends="build" name="MyArrayList">
         <java classname="com.allendowney.thinkdast.MyArrayList" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="MyArrayListSoln">
-        <java classname="com.allendowney.thinkdast.MyArrayListSoln" failonerror="true" fork="yes">
-            <classpath refid="ThinkDaSt.classpath"/>
-        </java>
-    </target>
-    <target name="MyArrayListTest">
+    <target depends="build" name="MyArrayListTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -195,12 +178,12 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="MyBetterMap">
+    <target depends="build" name="MyBetterMap">
         <java classname="com.allendowney.thinkdast.MyBetterMap" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="MyBetterMapTest">
+    <target depends="build" name="MyBetterMapTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -208,12 +191,12 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="MyFixedHashMap">
+    <target depends="build" name="MyFixedHashMap">
         <java classname="com.allendowney.thinkdast.MyFixedHashMap" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="MyFixedHashMapTest">
+    <target depends="build" name="MyFixedHashMapTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -221,12 +204,12 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="MyHashMap">
+    <target depends="build" name="MyHashMap">
         <java classname="com.allendowney.thinkdast.MyHashMap" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="MyHashMapTest">
+    <target depends="build" name="MyHashMapTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -234,12 +217,12 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="MyLinearMap">
+    <target depends="build" name="MyLinearMap">
         <java classname="com.allendowney.thinkdast.MyLinearMap" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="MyLinearMapTest">
+    <target depends="build" name="MyLinearMapTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -247,17 +230,12 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="MyLinkedList">
+    <target depends="build" name="MyLinkedList">
         <java classname="com.allendowney.thinkdast.MyLinkedList" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="MyLinkedListSoln">
-        <java classname="com.allendowney.thinkdast.MyLinkedListSoln" failonerror="true" fork="yes">
-            <classpath refid="ThinkDaSt.classpath"/>
-        </java>
-    </target>
-    <target name="MyLinkedListTest">
+    <target depends="build" name="MyLinkedListTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -265,17 +243,17 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="MyTreeMap">
+    <target depends="build" name="MyTreeMap">
         <java classname="com.allendowney.thinkdast.MyTreeMap" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="MyTreeMapExample">
+    <target depends="build" name="MyTreeMapExample">
         <java classname="com.allendowney.thinkdast.MyTreeMapExample" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="MyTreeMapTest">
+    <target depends="build" name="MyTreeMapTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -283,37 +261,37 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="ProfileListAdd">
+    <target depends="build" name="ProfileListAdd">
         <java classname="com.allendowney.thinkdast.ProfileListAdd" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="ProfileMapPut">
+    <target depends="build" name="ProfileMapPut">
         <java classname="com.allendowney.thinkdast.ProfileMapPut" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="SelectionSort">
+    <target depends="build" name="SelectionSort">
         <java classname="com.allendowney.thinkdast.SelectionSort" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="SillyArray">
+    <target depends="build" name="SillyArray">
         <java classname="com.allendowney.thinkdast.SillyArray" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="SillyString">
+    <target depends="build" name="SillyString">
         <java classname="com.allendowney.thinkdast.SillyString" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="TermCounter">
+    <target depends="build" name="TermCounter">
         <java classname="com.allendowney.thinkdast.TermCounter" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="TermCounterTest">
+    <target depends="build" name="TermCounterTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -321,12 +299,12 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="WikiCrawler">
+    <target depends="build" name="WikiCrawler">
         <java classname="com.allendowney.thinkdast.WikiCrawler" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="WikiCrawlerTest">
+    <target depends="build" name="WikiCrawlerTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -334,17 +312,17 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="WikiFetcher">
+    <target depends="build" name="WikiFetcher">
         <java classname="com.allendowney.thinkdast.WikiFetcher" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="WikiNodeExample">
+    <target depends="build" name="WikiNodeExample">
         <java classname="com.allendowney.thinkdast.WikiNodeExample" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="WikiParserTest">
+    <target depends="build" name="WikiParserTest">
         <mkdir dir="${junit.output.dir}"/>
         <junit fork="yes" printsummary="withOutAndErr">
             <formatter type="xml"/>
@@ -352,12 +330,12 @@
             <classpath refid="ThinkDaSt.classpath"/>
         </junit>
     </target>
-    <target name="WikiPhilosophy">
+    <target depends="build" name="WikiPhilosophy">
         <java classname="com.allendowney.thinkdast.WikiPhilosophy" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>
     </target>
-    <target name="WikiSearch">
+    <target depends="build" name="WikiSearch">
         <java classname="com.allendowney.thinkdast.WikiSearch" failonerror="true" fork="yes">
             <classpath refid="ThinkDaSt.classpath"/>
         </java>

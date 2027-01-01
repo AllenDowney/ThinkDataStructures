@@ -135,12 +135,12 @@ public class MyBetterMap<K, V> implements Map<K, V> {
 
 	@Override
 	public Collection<V> values() {
-		// add up the valueSets from the sub-maps
-		Set<V> set = new HashSet<V>();
+		// add up the values from the sub-maps
+		List<V> list = new ArrayList<V>();
 		for (MyLinearMap<K, V> map: maps) {
-			set.addAll(map.values());
+			list.addAll(map.values());
 		}
-		return set;
+		return list;
 	}
 
 	/**
